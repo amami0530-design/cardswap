@@ -26,11 +26,11 @@ jobs:
           SHEET_URL: ${{ vars.SHEET_URL }}
         run: |
           node -e "require('fs').writeFileSync('config.js', 'window.CRITTER_CONFIG = ' + JSON.stringify({sheet: process.env.SHEET_URL || ''}) + ';\n')"
-      - name: Keep only the site files
+      - name: Collect the site files
+        # Everything is published except repo-only files, so a new file (like style.css or app.js) can't be forgotten.
         run: |
           mkdir _site
-          cp index.html logic.js config.js _site/
-          cp -r cards _site/ 2>/dev/null || true
+          tar --exclude=./.git --exclude=./.github --exclude=./_site --exclude=./README.md --exclude=./Code.gs --exclude='*.xlsx' -cf - . | tar -xf - -C _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
