@@ -91,3 +91,6 @@ details.box[open]>summary #profileSum{display:none}
 [hidden]{display:none!important}
 #servers{text-transform:uppercase}
 #servers::placeholder{text-transform:none}
+.svline{margin:4px 0 0}
+.svline .chip{display:inline-block;margin:0 2px;background:var(--panel);border:1px solid var(--line)}
+details.box>summary #profileSum .chip{display:inline-block;margin:0 1px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-weight:600}
