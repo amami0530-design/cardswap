@@ -125,5 +125,12 @@
 <script>['logic.js', 'config.js'].forEach(function (f) { document.write('<script src="' + f + '?v=' + Date.now() + '"><\/script>'); });</script>
 <script>window.CRITTER_CONFIG = window.CRITTER_CONFIG || {};</script>
 <script>document.write('<script src="app.js?v=' + Date.now() + '"><\/script>');</script>
+<script>setTimeout(function () {
+  if (window.__critterStarted) return;
+  var p = document.createElement('p');
+  p.style.cssText = 'margin:16px;padding:12px;border:2px solid #d64545;border-radius:10px;font:16px sans-serif;background:#fff;color:#222';
+  p.textContent = 'Critter Swap could not start because some of its files did not load (style.css, app.js, logic.js or config.js). If you run this site: make sure all of these files are uploaded next to index.html, then reload. Otherwise please try again in a moment.';
+  document.body.insertBefore(p, document.body.firstChild);
+}, 4000);</script>
 </body>
 </html>
