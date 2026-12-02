@@ -1,3 +1,4 @@
+window.__critterStarted = true;   // the page shell checks for this, to warn if app.js didn't load
 // Autumn Tales album: 15 sets x 9 cards = 135. Every card also has a foil version.
 // Star level depends on the card NUMBER, same as the New Journey album on the wiki (the Autumn Tales
 // page still shows placeholders). One digit per card, 1-135, nine per set:
