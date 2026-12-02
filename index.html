@@ -6,6 +6,7 @@
 <title>Critter Swap – Clash of Critters card trading</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<script>window.__loadErrors=[];window.addEventListener('error',function(e){var t=e.target;if(t&&(t.src||t.href)){var f=(t.src||t.href).split('/').pop().split('?')[0];if(/^(style\.css|app\.js|logic\.js|config\.js)$/.test(f))window.__loadErrors.push(f);}else if(e.message)window.__loadErrors.push('script error: '+e.message);},true);</script>
 <script>try{var m=document.cookie.match(/(?:^|; )cs_theme=([^;]*)/),t=m?decodeURIComponent(m[1]):localStorage.getItem('cs_theme');if(t&&t!=='night')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script>document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">');</script>
 </head>
@@ -59,6 +60,7 @@
         </div>
         <input class="hp" id="website" tabindex="-1" autocomplete="off">
         <p class="mute" style="margin:4px 0">The third box is your Discord server(s), separated by commas. You will only see players who share a server with you.</p>
+        <div class="chips" id="chips-servers"></div>
         <p class="mute" id="who"></p>
       </details>
 
@@ -126,10 +128,13 @@
 <script>window.CRITTER_CONFIG = window.CRITTER_CONFIG || {};</script>
 <script>document.write('<script src="app.js?v=' + Date.now() + '"><\/script>');</script>
 <script>setTimeout(function () {
-  if (window.__critterStarted) return;
+  var bad = (window.__loadErrors || []).join(', ');
+  if (window.__critterStarted && !bad) return;
   var p = document.createElement('p');
   p.style.cssText = 'margin:16px;padding:12px;border:2px solid #d64545;border-radius:10px;font:16px sans-serif;background:#fff;color:#222';
-  p.textContent = 'Critter Swap could not start because some of its files did not load (style.css, app.js, logic.js or config.js). If you run this site: make sure all of these files are uploaded next to index.html, then reload. Otherwise please try again in a moment.';
+  p.textContent = 'Critter Swap could not start. ' + (bad
+    ? 'These files did not load: ' + bad + '. If you run this site, make sure they are uploaded next to index.html, then reload.'
+    : 'All files loaded, but app.js did not start. If you run this site, make sure app.js is the latest version (the one that matches this index.html), then reload.');
   document.body.insertBefore(p, document.body.firstChild);
 }, 4000);</script>
 </body>
