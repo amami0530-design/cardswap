@@ -7,91 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <script>try{var m=document.cookie.match(/(?:^|; )cs_theme=([^;]*)/),t=m?decodeURIComponent(m[1]):localStorage.getItem('cs_theme');if(t&&t!=='night')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<style>
-:root{color-scheme:dark;--bg:#14211c;--panel:#1d2e27;--ink:#e8f1ec;--mute:#9db3a8;--line:#2f4a3f;--accent:#ff7a59;--gold:#f4b928;--goldbg:#3b3217;--goldtxt:#f4b928;--ok:#3ecf8e;--err:#ff6b6b;--onaccent:#fff;--onok:#0f2a1e}
-:root[data-theme=autumn]{color-scheme:light;--bg:#f7efe3;--panel:#fffaf2;--ink:#3a2a1f;--mute:#7a6656;--line:#e6d5bd;--accent:#d9531e;--gold:#f4b928;--goldbg:#fbe9b9;--goldtxt:#8a6200;--ok:#5b8a3c;--err:#b8322a;--onaccent:#fff;--onok:#fff}
-:root[data-theme=berry]{color-scheme:light;--bg:#f6f1fb;--panel:#fff;--ink:#2a2140;--mute:#6d6585;--line:#ddd3ee;--accent:#e8336d;--gold:#f4b928;--goldbg:#fff4cc;--goldtxt:#a87b00;--ok:#1fa97a;--err:#d63a3a;--onaccent:#fff;--onok:#fff}
-:root[data-theme=ocean]{color-scheme:light;--bg:#eaf3f8;--panel:#fff;--ink:#17303f;--mute:#587386;--line:#cfe0ea;--accent:#ff7a3d;--gold:#f4b928;--goldbg:#fff4cc;--goldtxt:#a87b00;--ok:#1f9d6b;--err:#d64545;--onaccent:#fff;--onok:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-serif;padding-bottom:70px}
-header{padding:18px 16px 8px;max-width:1500px;margin:auto}
-h1{margin:0;font-size:28px;letter-spacing:-.5px}
-h1 span{color:var(--accent)}
-p.sub{margin:2px 0 0;color:var(--mute);font-size:14px}
-main{max-width:1500px;margin:auto;padding:8px 12px}
-#connect,#t-me,#t-match,#goldbanner{max-width:900px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--panel);border-top:1px solid var(--line);z-index:5}
-nav button{flex:1;border:0;background:none;color:var(--mute);font:600 15px Fredoka,sans-serif;padding:14px 4px;cursor:pointer}
-nav button.on{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-input,select,button.btn{font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
-input{flex:1;min-width:120px}
-button.btn{cursor:pointer;font-weight:600}
-button.btn:disabled{opacity:.5;cursor:not-allowed}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
-.themebar{display:flex;align-items:center;gap:6px;float:right;font-size:13px;color:var(--mute)}
-.themebar select{padding:5px 8px;font-size:13px;border-radius:8px}
-.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;width:100%;max-width:900px}
-.seg button{flex:1;border:0;padding:10px;font:600 15px Fredoka,sans-serif;background:var(--panel);color:var(--mute);cursor:pointer}
-.seg button.on{background:var(--ink);color:var(--bg)}
-.banner{border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0;background:var(--goldbg);border:1.5px solid var(--gold)}
-.banner.open{background:var(--ok);border-color:var(--ok);color:var(--onok)}
-.topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:4px 0}
-.filters .frow{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
-.filters .flabel{flex:0 0 52px;font-weight:700;font-size:14px;color:var(--mute);padding-top:5px}
-.fchips{display:flex;flex-wrap:wrap;gap:6px}
-.fchip{border:1.5px solid var(--line);background:var(--panel);color:var(--mute);border-radius:999px;padding:3px 12px;font:600 13px Fredoka,sans-serif;cursor:pointer}
-.fchip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-#grid{overflow-x:auto;padding-bottom:6px}
-.setblock{min-width:1060px}
-.sethead{margin:14px 0 6px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(9,minmax(100px,1fr));gap:12px;padding:5px}
-.card{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:6px;text-align:center}
-.card.gold{background:var(--goldbg);border-color:var(--gold)}
-.card.sel{box-shadow:0 0 0 5px var(--accent)}
-.card .qty{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px;font-size:11px;color:var(--mute)}
-.card .qty b{display:inline;font-size:14px;min-width:18px;color:var(--ink)}
-.card .qty button{width:24px;height:24px;border:1.5px solid var(--line);border-radius:8px;background:none;font:700 14px Fredoka,sans-serif;line-height:1;cursor:pointer;color:var(--ink)}
-.card .t button{font-size:11px}
-.card b{font-size:20px;display:block}
-.pic{position:relative;border-radius:8px;overflow:hidden;margin-bottom:4px;background:var(--bg);min-height:60px}
-.pic img{display:block;width:100%;height:auto}
-.pic.nofile img{display:none}
-.pic.foil::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,107,74,.35),rgba(244,185,40,.3),rgba(63,201,165,.35),rgba(91,140,255,.35));mix-blend-mode:overlay;pointer-events:none}
-.card .nm{font-size:11px;color:var(--mute);min-height:14px;line-height:1.2}
-.st{color:var(--gold);font-size:13px;letter-spacing:1px;min-height:18px;margin-bottom:2px;white-space:nowrap}
-.st .unk{color:var(--mute);letter-spacing:0}
-.st .goldtag{font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--goldtxt);margin-left:4px}
-.card .t{display:flex;gap:4px;margin-top:4px}
-.card .t button{flex:1;border:1.5px solid var(--line);border-radius:8px;padding:6px 0;font:600 12px Fredoka,sans-serif;background:none;color:var(--mute);cursor:pointer}
-.card .t button.on{background:var(--ok);border-color:var(--ok);color:var(--onok)}
-.card .t button.f.on{background:linear-gradient(120deg,#ff6b4a,#f4b928,#3fc9a5,#5b8cff);border-color:transparent}
-.box{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
-.box h3{margin:0 0 4px;font-size:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tag{font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px;background:var(--bg);color:var(--mute)}
-.tag.swap{background:var(--ok);color:var(--onok)}
-.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
-.chip{background:var(--bg);border-radius:8px;padding:2px 8px;font-size:13px}
-.chip.f{background:linear-gradient(120deg,#ffd6cc,#fff0bd,#c9f2e6,#d4e2ff);color:#1c2a38}
-.chip.g{box-shadow:inset 0 0 0 1.5px var(--gold)}
-.chip.locked{opacity:.7;text-decoration:line-through}
-.mrow{display:flex;gap:14px;align-items:flex-start}
-.mrow.locked{opacity:.8}
-.mcard{flex:0 0 118px;text-align:center}
-.mcard .pic{margin-bottom:4px}
-.mprov{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
-.mh2{margin:22px 0 4px;font-size:19px;padding-bottom:4px;border-bottom:2px solid var(--line)}
-.mh2:first-child{margin-top:4px}
-.mh{margin:18px 0 4px;font-size:16px}
-.swap{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.prov{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--bg);border-radius:10px;flex-wrap:wrap}
-.mute{color:var(--mute);font-size:13px}
-.err{color:var(--err);font-size:13px;min-height:0;margin:4px 0 0}
-.ok{color:var(--ok);font-size:13px}
-.msg{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:9;display:none}
-.hp{position:absolute;left:-9999px}
-[hidden]{display:none!important}
-</style>
+<script>document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">');</script>
 </head>
 <body>
 <header>
@@ -102,42 +18,49 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--o
 </header>
 <main>
 
-  <!-- STEP 1: CONNECT A SHEET (shown until a sheet is saved in the cookie) -->
+  <!-- STEP 1: shown only when the trading sheet can't be loaded, or when no sheet is configured yet (config.js) -->
   <section id="connect" hidden>
     <div class="box">
-      <h3>Connect your trading sheet</h3>
-      <div class="row">
-        <input id="sheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off">
-        <button class="btn primary" id="sheetGo">Submit</button>
+      <div id="connectLocked" hidden>
+        <h3>Can't load the trading sheet</h3>
+        <p class="err" id="lockedErr"></p>
+        <p class="mute">This is usually a short hiccup. Please try again in a moment.</p>
+        <button class="btn primary" id="retry">Try again</button>
       </div>
-      <p class="err" id="connectErr"></p>
-      <p class="mute">Paste the sheet's Share link. It must be shared as "Anyone with the link can view" (a "publish to web" link won't work). Your link is remembered in a cookie, so you only enter it once on this device.</p>
+      <div id="connectSetup" hidden>
+        <h3>Connect your trading sheet</h3>
+        <p class="mute">No trading sheet is set up for this site yet. The site admin sets it in <code>config.js</code>. To try a sheet right now, paste its Share link below.</p>
+        <div class="row">
+          <input id="sheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off">
+          <button class="btn primary" id="sheetGo">Submit</button>
+        </div>
+        <p class="err" id="connectErr"></p>
+        <p class="mute">The sheet must be shared as "Anyone with the link can view" (a "publish to web" link won't work).</p>
+      </div>
     </div>
   </section>
 
   <!-- STEP 2: THE APP -->
   <div id="app" hidden>
     <div class="topbar">
-      <span class="mute" id="sheetInfo"></span>
-      <span class="row" style="margin:0">
-        <button class="btn" id="reload">Reload</button>
-        <button class="btn" id="change">Change sheet</button>
-      </span>
+      <button class="btn" id="reload">Reload</button>
     </div>
     <div class="banner" id="goldbanner"></div>
 
     <!-- MY LISTS TAB (default) -->
     <section id="t-me">
-      <div class="box">
-        <h3>My profile</h3>
+      <details class="box" id="profile" open>
+        <summary><span class="ptitle">My profile</span> <span class="mute" id="profileSum"></span></summary>
         <div class="row">
           <input id="uname" maxlength="30" placeholder="User name" autocomplete="nickname">
           <input id="pid" maxlength="30" placeholder="Player ID" autocomplete="off">
+          <input id="servers" maxlength="200" placeholder="Server(s), e.g. Server A, Server B" autocomplete="off" title="The Discord servers you trade on. Separate several with commas.">
           <button class="btn primary" id="loadMe">Load my lists</button>
         </div>
         <input class="hp" id="website" tabindex="-1" autocomplete="off">
+        <p class="mute" style="margin:4px 0">The third box is your Discord server(s), separated by commas. You will only see players who share a server with you.</p>
         <p class="mute" id="who"></p>
-      </div>
+      </details>
 
       <div class="box">
         <h3>For trade <span class="tag">your duplicates</span></h3>
@@ -189,6 +112,7 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--o
     <section id="t-match" hidden>
       <div id="matches"></div>
     </section>
+    <footer class="statbar" id="sheetInfo"></footer>
   </div>
 </main>
 <nav id="nav" hidden>
@@ -200,536 +124,6 @@ button.primary{background:var(--accent);border-color:var(--accent);color:var(--o
 
 <script>['logic.js', 'config.js'].forEach(function (f) { document.write('<script src="' + f + '?v=' + Date.now() + '"><\/script>'); });</script>
 <script>window.CRITTER_CONFIG = window.CRITTER_CONFIG || {};</script>
-<script>
-// Autumn Tales album: 15 sets x 9 cards = 135. Every card also has a foil version.
-// Star level depends on the card NUMBER, same as the New Journey album on the wiki (the Autumn Tales
-// page still shows placeholders). One digit per card, 1-135, nine per set:
-const STARS = '111111112' + '111111122' + '111111222' + '111112223' + '111122233' + '111222233' + '112223334' + '112223334'
-            + '122233344' + '222333445' + '223334445' + '233334455' + '234444555' + '334444555' + '344445555';
-// Card names are still placeholders on the wiki. Names, stars or rarity can be overridden in the sheet's
-// "Cards" tab (number | name | stars | rarity); a blank cell keeps the default.
-const SETS = ['Solpear','Sparkrow','Droppit','Taptail','Voltkit','Ringtail','Maskfry','Tindercub','Punchimp','Manteeny','Flameow','Kittazap','Cheerling','Momopo','Sparkit'];
-const {TOTAL, GOLD, sortCodes, parseList, formatList, sheetIdFrom, parseGrid, findMatches, findWanted} = CritterLogic;   // pure logic lives in logic.js
-const LISTS = ['forTrade', 'lookingFor'];
-const LIST_NAME = {forTrade: 'For trade', lookingFor: 'Looking for'};
-const UNIVERSE = {sets: SETS, rar: ['normal', 'gold'], stars: [1, 2, 3, 4, 5, 0]};   // stars 0 = unknown
-
-const $ = s => document.querySelector(s);
-const baseCards = () => Array.from({length: TOTAL}, (_, i) => ({n: i + 1, set: SETS[Math.floor(i / 9)], name: '', stars: Number(STARS[i]) || 0, rarity: GOLD.has(i + 1) ? 'gold' : 'normal'}));
-
-// ---------- state ----------
-let sheetId = '';
-let cards = baseCards();
-let users = [];
-let scriptUrl = '';
-let goldOpen = false;
-let mode = 'lookingFor';
-let dirty = false;
-let loadedKey = '';                                  // which name|PUID the lists were last loaded for
-const me = {name: '', playerId: '', forTrade: [], lookingFor: [], qty: {}};   // qty: copies per For trade card (missing = 1)
-const bad = {forTrade: [], lookingFor: []};          // unrecognised tokens typed in each box
-// card filters (multi-select). Default: every set, both rarities, and 4 and 5 stars (plus unknown stars).
-const filt = {sets: new Set(SETS), rar: new Set(['normal', 'gold']), stars: new Set([4, 5, 0])};
-
-// ---------- helpers ----------
-const set = a => new Set(a);
-const num = c => parseInt(c);
-const isFoil = c => String(c).endsWith('F');
-const cardOf = c => cards[num(c) - 1];
-const isGold = c => { const k = cardOf(c); return !!k && k.rarity === 'gold'; };
-const label = c => '#' + num(c) + (isFoil(c) ? ' foil' : '');
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const toast = t => { const m = $('#msg'); m.textContent = t; m.style.display = 'block'; setTimeout(() => m.style.display = 'none', 2600); };
-const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
-
-// Cookie (with a localStorage backup for browsers or file:// pages that block cookies)
-const store = {
-  get(k) {
-    const m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
-    if (m) return decodeURIComponent(m[1]);
-    try { return localStorage.getItem(k) || ''; } catch (e) { return ''; }
-  },
-  set(k, v) {
-    document.cookie = `${k}=${encodeURIComponent(v)}; max-age=${365 * 86400}; path=/; SameSite=Lax` + (location.protocol === 'https:' ? '; Secure' : '');
-    try { localStorage.setItem(k, v); } catch (e) {}
-  },
-  del(k) {
-    document.cookie = `${k}=; max-age=0; path=/`;
-    try { localStorage.removeItem(k); } catch (e) {}
-  }
-};
-
-// parseList, sheetIdFrom, parseGrid and findMatches come from logic.js
-const ALBUM_TAB = 'Latest-Album';
-// ---------- reading the public sheet ----------
-async function readTab(id, tab, expect) {
-  const url = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(tab)}&_=${Date.now()}`;
-  const text = await (await fetch(url, {cache: 'no-store'})).text();
-  const m = text.match(/setResponse\(([\s\S]*)\);?\s*$/);
-  if (!m) throw new Error('not readable');
-  const j = JSON.parse(m[1]);
-  if (j.status === 'error') return null;                         // readable sheet, but no such tab
-  let labels = j.table.cols.map(c => String(c.label || '').trim());
-  let rows = j.table.rows.map(r => (r.c || []).map(c => (c && c.v != null) ? c.v : ''));
-  if (labels.every(l => !l) && rows.length) labels = rows.shift().map(v => String(v).trim());
-  if (!expect.every(k => labels.includes(k))) return null;      // tab missing or has other columns
-  return rows.map(r => Object.fromEntries(labels.map((l, i) => [l, r[i] === undefined ? '' : r[i]])));
-}
-
-// The album grid, as raw rows (no header detection). Returns null if the tab isn't there.
-async function readGrid(id) {
-  const url = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json&headers=0&sheet=${encodeURIComponent(ALBUM_TAB)}&_=${Date.now()}`;
-  const text = await (await fetch(url, {cache: 'no-store'})).text();
-  const m = text.match(/setResponse\(([\s\S]*)\);?\s*$/);
-  if (!m) throw new Error('not readable');
-  const j = JSON.parse(m[1]);
-  if (j.status === 'error') return null;
-  const rows = j.table.rows.map(r => (r.c || []).map(c => (c && c.v != null) ? c.v : ''));
-  // Google blanks cells whose type doesn't match their column's majority type, and column A mixes numbers
-  // (1-135) with text (1F, USERNAME, PUID). So A1 may come back empty: only reject a cell that says something else.
-  const first = String((rows[0] && rows[0][0]) ?? '').trim().toUpperCase();
-  return (!rows.length || (first && first !== 'USERNAME')) ? null : rows;   // a wrong tab name can silently return another tab
-}
-
-// Preferred read: ask the Apps Script web app, which reads the live sheet directly
-// (exact text values, never cached). Falls back to the sheet's public read endpoint if that isn't available.
-async function readViaScript() {
-  const r = await fetch(scriptUrl + (scriptUrl.includes('?') ? '&' : '?') + 'action=grid&_=' + Date.now(), {cache: 'no-store'});
-  const j = await r.json();
-  if (!j || !j.ok || !Array.isArray(j.rows)) throw new Error('script has no grid');
-  return j;     // {rows, gold?}: gold = the live Gold-trading switch, when the script is new enough to send it
-}
-
-let lastLoad = {source: '', at: ''};
-async function loadSheet(id) {
-  const [c, s] = await Promise.all([
-    readTab(id, 'Cards', ['number']).catch(() => null),
-    readTab(id, 'Settings', ['key', 'value']).catch(() => null)
-  ]);
-  const settings = {};
-  (s || []).forEach(r => { if (r.key) settings[String(r.key)] = String(r.value).trim(); });
-  scriptUrl = /^https:\/\/script\.google\.com\//.test(settings.scriptUrl || '') ? settings.scriptUrl : '';
-  goldOpen = (settings.goldTrading || '').toLowerCase() === 'on';
-
-  let grid = null, source = 'sheet';
-  if (scriptUrl) {
-    try {
-      const j = await readViaScript(); grid = j.rows; source = 'script';
-      if (typeof j.gold === 'boolean') goldOpen = j.gold;      // live value, not Google's cached public copy
-    } catch (e) { grid = null; }
-  }
-  if (!grid) { grid = await readGrid(id); source = 'sheet'; }   // throws when Google refuses (sheet not shared)
-  lastLoad = {source, at: new Date().toLocaleTimeString()};
-
-  users = grid ? parseGrid(grid) : [];
-  cards = baseCards();
-  (c || []).forEach(o => {
-    const k = cards[Number(o.number) - 1]; if (!k) return;
-    if (o.name) k.name = String(o.name);
-    const st = Math.round(Number(o.stars)); if (st >= 1 && st <= 5) k.stars = st;
-    const r = String(o.rarity || '').trim().toLowerCase(); if (r) k.rarity = r.indexOf('gold') === 0 ? 'gold' : 'normal';
-  });
-  return {hasAlbumTab: !!grid};
-}
-
-// ---------- connecting ----------
-function showConnect(err, prefill) {
-  $('#app').hidden = true; $('#nav').hidden = true; $('#connect').hidden = false;
-  $('#connectErr').textContent = err || '';
-  if (prefill) $('#sheetUrl').value = prefill;
-}
-
-const BUILD = '2026-11-21a';   // shown in the top bar, so you can tell which version of this page is actually being served
-function setInfo() { $('#sheetInfo').textContent = 'Sheet …' + sheetId.slice(-6) + ' · ' + users.length + ' player' + (users.length === 1 ? '' : 's') + ' · loaded ' + lastLoad.at + ' via ' + lastLoad.source + ' · build ' + BUILD; }
-
-// The site's default sheet from config.js (empty if none). Accepts a full link or a bare sheet ID.
-function defaultSheet() {
-  const id = sheetIdFrom((window.CRITTER_CONFIG && window.CRITTER_CONFIG.sheet) || '');
-  return id === 'PUBLISHED' ? '' : id;
-}
-async function connect(id, fromSubmit) {
-  $('#sheetGo').disabled = true;
-  try {
-    const info = await loadSheet(id);
-    sheetId = id;
-    if (id === defaultSheet()) store.del('cs_sheet'); else store.set('cs_sheet', id);   // the default isn't saved, so changing it in config.js reaches everyone
-    $('#connect').hidden = true; $('#app').hidden = false; $('#nav').hidden = false;
-    setInfo(); banner(); renderFilters();
-    // preselect: pull this player's saved lists from the sheet (unless they have unsaved edits)
-    if (me.name && me.playerId && !dirty) findMe(true);
-    else if (!me.name || !me.playerId) { $('#who').className = 'mute'; $('#who').textContent = 'Enter your user name and player ID, then press Load my lists.'; }
-    renderLists(); render(); renderMatches(); updateSaveState();
-    if (!info.hasAlbumTab) toast('No "' + ALBUM_TAB + '" tab found in this sheet (A1 should say USERNAME, A2 PUID)');
-    else if (fromSubmit) toast('Sheet connected');
-  } catch (e) {
-    showConnect('Could not read that sheet. Check the link and make sure sharing is set to "Anyone with the link can view".', 'https://docs.google.com/spreadsheets/d/' + id);
-  } finally {
-    $('#sheetGo').disabled = false;
-  }
-}
-
-$('#sheetGo').onclick = () => {
-  const id = sheetIdFrom($('#sheetUrl').value);
-  if (id === 'PUBLISHED') return ($('#connectErr').textContent = 'That is a "publish to web" link. In Google Sheets use Share > "Anyone with the link" > Viewer, then paste that Share link (it looks like docs.google.com/spreadsheets/d/…/edit).');
-  if (!id) return ($('#connectErr').textContent = 'That doesn\'t look like a Google Sheets link.');
-  $('#connectErr').textContent = '';
-  connect(id, true);
-};
-$('#sheetUrl').onkeydown = e => { if (e.key === 'Enter') $('#sheetGo').click(); };
-// Reload = a real, cache-free reload of the whole page (index.html, logic.js, config.js and the sheet data).
-// Opening the same address with a new "?r=" value makes browsers (including Discord's built-in one) fetch everything fresh.
-$('#reload').onclick = () => {
-  if (dirty && !confirm('You have unsaved changes. Reloading will discard them. Reload anyway?')) return;
-  location.replace(location.pathname + '?r=' + Date.now());
-};
-$('#change').onclick = () => { store.del('cs_sheet'); sheetId = ''; const d = defaultSheet(); showConnect('', d ? 'https://docs.google.com/spreadsheets/d/' + d : ''); };
-
-// ---------- my lists ----------
-function findMe(quiet) {
-  const name = $('#uname').value.trim(), pid = $('#pid').value.trim();
-  if (!name || !pid) { if (!quiet) toast('Enter a user name and player ID'); return; }
-  me.name = name; me.playerId = pid;
-  store.set('cs_name', name); store.set('cs_pid', pid);
-  loadedKey = (name + '|' + pid).toLowerCase();
-  // a player is the column whose user name AND player ID both match
-  const u = users.find(x => x.playerId && same(x.playerId, pid) && same(x.username, name));
-  const who = $('#who');
-  if (u) {
-    LISTS.forEach(k => { me[k] = sortCodes(u[k]); bad[k] = []; });
-    me.qty = {...(u.qty || {})};
-    dirty = false;
-    who.className = 'ok';
-    who.textContent = `Loaded your lists from the sheet: ${me.forTrade.length} for trade (${totalCopies()} copies), ${me.lookingFor.length} looking for.`;
-  } else {
-    const byPid = users.find(x => x.playerId && same(x.playerId, pid));
-    const byName = users.filter(x => same(x.username, name));
-    who.className = 'mute';
-    if (byPid) who.textContent = `This player ID is saved under the name "${byPid.username}". Enter that exact name to load it.`;
-    else if (byName.some(x => !x.playerId)) who.textContent = `Found a column named "${name}" but its PUID cell reads as empty. In the sheet, format row 2 as Plain text and retype the PUID.`;
-    else who.textContent = 'No column in the sheet matches this user name and player ID yet. Fill in the boxes below and press Save to create it.';
-  }
-  renderLists(); render(); renderMatches(); updateSaveState();
-}
-// Load = refresh from the sheet first, so you always get the latest marks, then fill both boxes
-async function loadMine() {
-  const name = $('#uname').value.trim(), pid = $('#pid').value.trim();
-  if (!name || !pid) return toast('Enter a user name and player ID');
-  $('#loadMe').disabled = true;
-  try { await loadSheet(sheetId); banner(); setInfo(); renderFilters(); }
-  catch (e) { toast('Could not refresh the sheet, using what was loaded earlier'); }
-  $('#loadMe').disabled = false;
-  findMe(false);
-}
-$('#loadMe').onclick = loadMine;
-['uname', 'pid'].forEach(id => $('#' + id).onkeydown = e => { if (e.key === 'Enter') loadMine(); });
-
-// when the Cards or Matches tab opens, make sure this player's saved lists are already preselected
-function autoLoad() {
-  const key = (me.name + '|' + me.playerId).toLowerCase();
-  if (me.name && me.playerId && !dirty && key !== loadedKey) findMe(true);
-}
-
-const listText = k => formatList(me[k], k === 'forTrade' ? me.qty : null);
-const totalCopies = () => me.forTrade.reduce((n, c) => n + copies(c), 0);
-const copies = c => me.qty[c] || 1;
-function overlap() {
-  const s = set(me.lookingFor);
-  return me.forTrade.filter(c => s.has(c));
-}
-
-function errFor(k) {
-  const dup = set(overlap());
-  const msgs = [];
-  if (bad[k].length) msgs.push('Not a card (1-' + TOTAL + ', optional F): ' + bad[k].join(', '));
-  const here = me[k].filter(c => dup.has(c));
-  if (here.length) msgs.push('Also in your ' + LIST_NAME[k === 'forTrade' ? 'lookingFor' : 'forTrade'] + ' list: ' + here.map(label).join(', ') + '. A card can\'t be both.');
-  return msgs.join(' ');
-}
-
-// skipEl = the input being typed in right now, so its text isn't rewritten under the cursor
-function renderLists(skipEl) {
-  LISTS.forEach(k => {
-    const inp = $('#in-' + k);
-    if (inp !== skipEl) inp.value = listText(k);
-    $('#chips-' + k).innerHTML = chips(me[k], k === 'forTrade' ? me.qty : null);
-    $('#err-' + k).textContent = errFor(k);
-  });
-  // the Cards tab editor shows whichever list is being picked
-  const ci = $('#in-cards');
-  if (ci !== skipEl) ci.value = listText(mode);
-  ci.placeholder = mode === 'forTrade' ? 'e.g. 7, 22x2, 90F (x2 = two copies)' : 'e.g. 3, 12F, 40';
-  $('#ceLabel').textContent = LIST_NAME[mode];
-  $('#ceWho').textContent = (me.name && me.playerId) ? `Editing as ${me.name} (${me.playerId})` : 'Enter your user name and player ID on the My Lists tab to load and save.';
-  $('#err-cards').textContent = errFor(mode);
-}
-
-function typed(k, inp) {
-  const p = parseList(inp.value);
-  me[k] = p.ok; bad[k] = p.bad; dirty = true;
-  if (k === 'forTrade') me.qty = p.qty;                  // copies only apply to For trade
-  renderLists(inp); render(); updateSaveState();
-}
-LISTS.forEach(k => {
-  const inp = $('#in-' + k);
-  inp.oninput = () => typed(k, inp);
-  inp.onblur = () => { bad[k] = []; renderLists(); };   // tidy the text, dropping anything unrecognised
-});
-$('#in-cards').oninput = () => typed(mode, $('#in-cards'));
-$('#in-cards').onblur = () => { bad[mode] = []; renderLists(); };
-['uname', 'pid'].forEach(id => $('#' + id).oninput = () => {
-  me.name = $('#uname').value.trim(); me.playerId = $('#pid').value.trim();
-  store.set('cs_name', me.name); store.set('cs_pid', me.playerId);   // remembered right away, not only after Load or Save
-  renderLists($('#' + id)); updateSaveState();
-});
-
-function problems() {
-  const p = [];
-  if (!scriptUrl) p.push('This sheet has no save script yet. The sheet owner needs to open the Apps Script web app URL once.');
-  if (!me.name || !/^[A-Za-z0-9_-]{1,30}$/.test(me.playerId)) p.push('Enter a user name and a player ID (letters, numbers, - or _) on the My Lists tab.');
-  if (bad.forTrade.length || bad.lookingFor.length) p.push('Fix the unrecognised card entries.');
-  if (overlap().length) p.push('Remove cards that are in both lists.');
-  return p;
-}
-function updateSaveState() {
-  const p = problems();
-  const info = p.length ? p[0] : (dirty ? 'Unsaved changes' : '');
-  ['save', 'save2'].forEach(id => $('#' + id).disabled = p.length > 0);
-  $('#saveInfo').textContent = info; $('#saveInfo2').textContent = info;
-}
-
-async function doSave() {
-  const p = problems(); if (p.length) return toast(p[0]);
-  $('#save').disabled = true; $('#save2').disabled = true;
-  try {
-    const r = await (await fetch(scriptUrl, {method: 'POST', headers: {'Content-Type': 'text/plain'},
-      body: JSON.stringify({playerId: me.playerId, username: me.name, forTrade: listText('forTrade'), lookingFor: me.lookingFor.join(','), website: $('#website').value})})).json();
-    if (!r.ok) throw new Error(r.error || 'Save failed');
-    store.set('cs_name', me.name); store.set('cs_pid', me.playerId);
-    dirty = false; toast('Saved to the sheet');
-    await loadSheet(sheetId); renderMatches(); banner(); setInfo(); renderFilters(); render();
-  } catch (e) { toast('Save failed: ' + e.message); }
-  updateSaveState();
-}
-$('#save').onclick = doSave;
-$('#save2').onclick = doSave;
-
-// ---------- cards tab ----------
-function banner() {
-  const b = $('#goldbanner');
-  b.className = 'banner' + (goldOpen ? ' open' : '');
-  b.textContent = goldOpen
-    ? 'Gold trading is OPEN right now. Gold cards can be traded or gifted today only.'
-    : 'Gold trading is closed. Gold cards can only be traded or gifted in special windows (48h notice, then one day). Blue cards can be traded any day.';
-}
-
-// multi-select filter chips
-function fchip(g, v, text, on) { return `<button class="fchip ${on ? 'on' : ''}" data-g="${g}" data-v="${esc(v)}">${esc(text)}</button>`; }
-function allOn(g) { return UNIVERSE[g].every(x => filt[g].has(x)); }
-function renderFilters() {
-  const unknown = cards.some(c => !c.stars);
-  $('#f-sets').innerHTML = fchip('sets', '*', 'All', allOn('sets')) + SETS.map(s => fchip('sets', s, s, filt.sets.has(s))).join('');
-  $('#f-rar').innerHTML = fchip('rar', '*', 'All', allOn('rar')) + fchip('rar', 'normal', 'Normal', filt.rar.has('normal')) + fchip('rar', 'gold', 'Gold', filt.rar.has('gold'));
-  $('#f-stars').innerHTML = fchip('stars', '*', 'All', allOn('stars')) + [1, 2, 3, 4, 5].map(v => fchip('stars', String(v), v + '★', filt.stars.has(v))).join('')
-    + (unknown ? fchip('stars', '0', '? not set yet', filt.stars.has(0)) : '');
-}
-$('#filters').onclick = e => {
-  const b = e.target.closest('.fchip'); if (!b) return;
-  const g = b.dataset.g, v = b.dataset.v, s = filt[g];
-  if (v === '*') { const all = allOn(g); s.clear(); if (!all) UNIVERSE[g].forEach(x => s.add(x)); }
-  else { const key = g === 'stars' ? Number(v) : v; s.has(key) ? s.delete(key) : s.add(key); }
-  renderFilters(); render();
-};
-
-// copies shown on the card buttons (For trade only, when you hold more than one)
-const qtyTag = c => (me.qty[c] > 1 && me.forTrade.includes(c)) ? ` ×${me.qty[c]}` : '';
-// − / + under a selected card in the For trade picker. Going below 1 un-selects the card.
-const stepper = (c, mine) => mine.has(c)
-  ? `<div class="qty"><span>${isFoil(c) ? 'Foil' : 'Normal'}</span><button data-c="${c}" data-q="-1" aria-label="One less">−</button><b>${copies(c)}</b><button data-c="${c}" data-q="1" aria-label="One more">+</button></div>` : '';
-function render() {
-  const q = $('#q').value.trim();
-  const list = cards.filter(c => (!q || String(c.n).startsWith(q)) && filt.sets.has(c.set) && filt.rar.has(c.rarity) && filt.stars.has(c.stars));
-  const mine = set(me[mode]);
-  $('#modehelp').textContent = mode === 'lookingFor'
-    ? 'Cards you don\'t own yet. Only cards you don\'t own can be gifted or requested in a trade. Cards already in your sheet are preselected.'
-    : 'Duplicates only. Picking a card here removes it from your "Looking for" list. Cards already in your sheet are preselected.';
-  const shown = set(list.map(c => c.n));
-  const hidden = me[mode].filter(c => !shown.has(num(c))).length;
-  $('#count').textContent = `Showing ${list.length} of ${TOTAL} cards · ${me.lookingFor.length} looking for · ${me.forTrade.length} for trade (${totalCopies()} copies)`
-    + (hidden ? ` · ${hidden} selected hidden by the filters` : '');
-  let html = '', cur = '';
-  list.forEach(c => {
-    if (c.set !== cur) {
-      if (cur) html += '</div></div>';
-      cur = c.set;
-      const first = SETS.indexOf(c.set) * 9 + 1;
-      html += `<div class="setblock"><div class="sethead"><span>${esc(c.set)} set</span><span>${first}-${first + 8}</span></div><div class="grid">`;
-    }
-    const n = String(c.n), f = n + 'F';
-    const sel = mine.has(n) || mine.has(f);
-    html += `<div class="card ${c.rarity === 'gold' ? 'gold' : ''} ${sel ? 'sel' : ''}">
-      <div class="st">${c.stars ? '★'.repeat(c.stars) : '<span class="unk">★?</span>'}${c.rarity === 'gold' ? '<span class="goldtag">GOLD</span>' : ''}</div>
-      <div class="pic ${mine.has(f) ? 'foil' : ''}"><img src="cards/${n}.webp" alt="Card ${n}" loading="lazy" onerror="this.parentNode.classList.add('nofile')"></div>
-      <b>${n}</b>
-      <div class="nm">${esc(c.name)}</div>
-      <div class="t"><button data-c="${n}" class="${mine.has(n) ? 'on' : ''}">Normal${qtyTag(n)}</button>
-      <button data-c="${f}" class="f ${mine.has(f) ? 'on' : ''}">Foil${qtyTag(f)}</button></div>
-      ${mode === 'forTrade' ? stepper(n, mine) + stepper(f, mine) : ''}</div>`;
-  });
-  if (cur) html += '</div></div>';
-  $('#grid').innerHTML = html || '<p class="mute">No cards match these filters. Turn on more sets, rarities or stars.</p>';
-}
-
-$('#grid').onclick = e => {
-  const c = e.target.dataset.c; if (!c) return;
-  if (e.target.dataset.q) {                                   // − / + copies
-    const next = copies(c) + Number(e.target.dataset.q);
-    if (next < 1) { me.forTrade = me.forTrade.filter(x => x !== c); delete me.qty[c]; }
-    else if (next <= 99) { if (next > 1) me.qty[c] = next; else delete me.qty[c]; }
-    bad.forTrade = []; dirty = true;
-    renderLists(); render(); updateSaveState();
-    return;
-  }
-  const other = mode === 'lookingFor' ? 'forTrade' : 'lookingFor';
-  const s = set(me[mode]); s.has(c) ? s.delete(c) : s.add(c);
-  me[mode] = sortCodes([...s]);
-  if (mode === 'forTrade' && !s.has(c)) delete me.qty[c];       // un-selected: forget its copies
-  if (s.has(c)) { me[other] = me[other].filter(x => x !== c); if (other === 'forTrade') delete me.qty[c]; }   // can't be looking for and trading the same card   // can't be looking for and trading the same card
-  bad.forTrade = []; bad.lookingFor = []; dirty = true;
-  renderLists(); render(); updateSaveState();
-};
-$('#mode').onclick = e => { if (!e.target.dataset.m) return; mode = e.target.dataset.m;
-  document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b === e.target)); renderLists(); render(); };
-$('#q').oninput = render;
-
-// ---------- matches tab ----------
-function chips(arr, qty) {
-  return arr.map(c => {
-    const g = isGold(c);
-    return `<span class="chip ${isFoil(c) ? 'f' : ''} ${g ? 'g' : ''} ${g && !goldOpen ? 'locked' : ''}">${label(c)}${qty && qty[c] > 1 ? ' ×' + qty[c] : ''}${g ? ' ★gold' : ''}</span>`;
-  }).join('');
-}
-
-// Matches. A trade is 1 card for 1 card, so a provider only counts as an even swap when they have a card you want
-// (their FT on your LF) AND want a card you have (their LF on your FT). See findMatches in logic.js.
-// Providers that only satisfy the first half are listed separately, without a "Trade completed" button.
-let mutualRows = [], oneWayRows = [];   // behind the buttons currently on screen
-function matchCard(code, locked) {
-  const n = num(code), c = cardOf(code), foil = isFoil(code), g = isGold(code);
-  return `<div class="mcard">
-    <div class="st">${c && c.stars ? '★'.repeat(c.stars) : ''}${g ? '<span class="goldtag">GOLD</span>' : ''}</div>
-    <div class="pic ${foil ? 'foil' : ''}"><img src="cards/${n}.webp" alt="Card ${n}" loading="lazy" onerror="this.parentNode.classList.add('nofile')"></div>
-    <b>#${n}</b><div class="mute">${foil ? 'Foil' : 'Normal'}</div>
-  </div>`;
-}
-function renderMatches() {
-  $('#matches').innerHTML = '<h2 class="mh2">Cards you\'re looking for</h2>' + getSection()
-    + '<h2 class="mh2">Who wants your spare cards</h2>' + wantedSection();
-}
-
-// Who wants the cards in my For trade list (the other direction). No button here: a trade is 1-for-1, so
-// players who also have something you want are marked, and the rest are people you can offer a swap to.
-function wantedSection() {
-  if (!me.forTrade.length) return '<p class="mute">Add cards to your For trade list (My Lists or Cards tab) to see who wants them.</p>';
-  const rows = findWanted(me, users);
-  if (!rows.length) return '<p class="mute">Nobody is looking for the cards on your For trade list right now. Press Reload to check for new updates.</p>';
-  const unwanted = me.forTrade.length - rows.length;
-  return '<p class="mute">Players who are looking for cards you have spare.</p>' + rows.map(r => {
-    const locked = isGold(r.code) && !goldOpen;
-    return `<div class="box mrow ${locked ? 'locked' : ''}">${matchCard(r.code)}
-      <div class="mprov">
-        <p class="mute" style="margin:0">${r.wanters.length} ${r.wanters.length === 1 ? 'player wants' : 'players want'} this${r.copies > 1 ? ' · you have ×' + r.copies : ''}</p>
-        ${locked ? '<p class="mute" style="margin:0">Gold trading is closed right now, so this card can\'t be traded yet.</p>' : ''}
-        ${r.wanters.map(w => `<div class="prov"><span><b>${esc(w.user.username || 'unnamed')}</b> <span class="mute">Player ID: ${esc(w.user.playerId || 'not listed')}</span></span>
-          ${w.theyHave.length ? `<span class="tag swap">Even swap: has ${w.theyHave.map(label).join(', ')}</span>` : '<span class="mute">has nothing you\'re looking for</span>'}</div>`).join('')}
-      </div></div>`;
-  }).join('') + (unwanted ? `<p class="mute">${unwanted} card${unwanted === 1 ? '' : 's'} on your For trade list ${unwanted === 1 ? 'isn\'t' : 'aren\'t'} wanted by anyone yet.</p>` : '');
-}
-
-// The "cards you're looking for" half of the Matches tab: who has them, and the even swaps. Returns HTML.
-function getSection() {
-  mutualRows = []; oneWayRows = [];
-  if (!me.lookingFor.length) {
-    return '<p class="mute">Add at least one card to your Looking for list (My Lists or Cards tab). Enter your user name and player ID on My Lists too, so you can mark trades as completed.</p>';
-  }
-  const res = findMatches(me, users, {goldOpen});
-  mutualRows = res.mutual; oneWayRows = res.oneWay;
-  if (!mutualRows.length && !oneWayRows.length) {
-    return '<p class="mute">Nobody has marked FT on a card you\'re looking for yet. Press Reload to check for new updates.</p>';
-  }
-  let html = '';
-  if (!me.forTrade.length) html += '<p class="mute">Your For trade list is empty. Trades are 1 card for 1 card, so add the cards you can give to see even swaps.</p>';
-  html += '<h3 class="mh">Even swaps</h3>';
-  html += mutualRows.length
-    ? '<p class="mute">You get the card on the left. Pick which of your cards to give; each player on the right wants it.</p>' + mutualRows.map((r, i) => {
-      const locked = isGold(r.code) && !goldOpen;
-      return `<div class="box mrow ${locked ? 'locked' : ''}">${matchCard(r.code)}
-        <div class="mprov">
-          ${locked ? '<p class="mute" style="margin:0">Gold trading is closed right now, so this card can\'t be traded yet.</p>' : ''}
-          ${r.providers.map((p, j) => `<div class="prov"><span><b>${esc(p.user.username || 'unnamed')}</b> <span class="mute">Player ID: ${esc(p.user.playerId || 'not listed')}${(p.user.qty && p.user.qty[r.code] > 1) ? ' · has ×' + p.user.qty[r.code] : ''}</span></span>
-            <span class="swap">you give <select class="give" data-i="${i}" data-j="${j}">${p.give.map(c => `<option value="${c}">${label(c)}${copies(c) > 1 ? ' (you have ×' + copies(c) + ')' : ''}</option>`).join('')}</select>
-            <button class="btn done" data-i="${i}" data-j="${j}" ${locked ? 'disabled' : ''}>Trade completed</button></span></div>`).join('')}
-        </div></div>`;
-    }).join('')
-    : '<p class="mute">No even swaps yet. Nobody who has a card you want also wants one of yours.</p>';
-  if (oneWayRows.length) {
-    html += '<h3 class="mh">They have it, but want nothing you have</h3><p class="mute">Not a 1-for-1 swap yet. You could still ask them, or add more cards to your For trade list.</p>';
-    html += oneWayRows.map(r => `<div class="box mrow">${matchCard(r.code)}<div class="mprov">
-      ${r.providers.map(p => `<div class="prov"><span><b>${esc(p.user.username || 'unnamed')}</b> <span class="mute">Player ID: ${esc(p.user.playerId || 'not listed')}${(p.user.qty && p.user.qty[r.code] > 1) ? ' · has ×' + p.user.qty[r.code] : ''}</span></span></div>`).join('')}
-    </div></div>`).join('');
-  }
-  const none = me.lookingFor.length - new Set([...mutualRows, ...oneWayRows].map(r => r.code)).size;
-  if (none) html += `<p class="mute">${none} more card${none === 1 ? '' : 's'} on your Looking for list ${none === 1 ? 'is' : 'are'} not marked FT by anyone yet.</p>`;
-  return html;
-}
-
-// "Trade completed": for the card you get (X) and the card you give (Y), clears your LF on X and their FT on X,
-// and their LF on Y and your FT on Y.
-$('#matches').onclick = e => {
-  const b = e.target.closest('.done'); if (!b) return;
-  const r = mutualRows[+b.dataset.i], p = r && r.providers[+b.dataset.j];
-  const sel = b.parentNode.querySelector('select.give');
-  if (p && sel && sel.value) completeTrade(r.code, p.user, sel.value, b);
-};
-async function completeTrade(code, u, give, btn) {
-  if (!scriptUrl) return toast('This sheet has no save script yet.');
-  if (!me.name || !me.playerId) return toast('Enter your user name and player ID on My Lists first');
-  if (dirty) return toast('Save your lists first, then mark the trade completed');
-  if (!confirm(`Mark this trade as completed?\n\nYou get ${label(code)} and give ${label(give)} to ${u.username} (${u.playerId}).\nThis removes ${label(code)} from your Looking for and takes one copy off their For trade, and removes ${label(give)} from their Looking for and takes one copy off your For trade.`)) return;
-  btn.disabled = true;
-  try {
-    const r = await (await fetch(scriptUrl, {method: 'POST', headers: {'Content-Type': 'text/plain'},
-      body: JSON.stringify({action: 'complete', playerId: me.playerId, username: me.name, targetPlayerId: u.playerId, targetUsername: u.username, card: code, giveCard: give, website: $('#website').value})})).json();
-    if (!r.ok) throw new Error(r.error || 'Could not complete');
-    toast('Trade recorded');
-    await loadSheet(sheetId); setInfo(); banner(); renderFilters();
-    findMe(true);                       // reload my lists from the sheet; this also redraws Matches and the Cards grid
-  } catch (err) { toast('Failed: ' + err.message); renderMatches(); }
-}
-
-// ---------- tabs ----------
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
-  ['me', 'cards', 'match'].forEach(t => $('#t-' + t).hidden = t !== b.dataset.t);
-  if (b.dataset.t !== 'me') autoLoad();
-  if (b.dataset.t === 'cards') { renderLists(); render(); }
-  if (b.dataset.t === 'match') renderMatches();
-});
-
-// ---------- theme ----------
-const THEMES = ['night', 'autumn', 'berry', 'ocean'];
-function applyTheme(t) {
-  if (!THEMES.includes(t)) t = 'night';
-  if (t === 'night') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
-  $('#theme').value = t;
-}
-applyTheme(store.get('cs_theme'));
-$('#theme').onchange = () => { store.set('cs_theme', $('#theme').value); applyTheme($('#theme').value); };
-
-// ---------- start ----------
-$('#uname').value = me.name = store.get('cs_name');
-$('#pid').value = me.playerId = store.get('cs_pid');
-const savedSheet = store.get('cs_sheet') || defaultSheet();
-if (savedSheet) connect(savedSheet, false); else showConnect('', '');
-</script>
+<script>document.write('<script src="app.js?v=' + Date.now() + '"><\/script>');</script>
 </body>
 </html>
