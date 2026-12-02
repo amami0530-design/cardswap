@@ -142,7 +142,7 @@ function showConnect(err, prefill) {
   if (prefill && !locked) $('#sheetUrl').value = prefill;
 }
 
-const BUILD = '2026-12-02c';   // shown in the top bar, so you can tell which version of this page is actually being served
+const BUILD = '2026-12-02d';   // shown in the top bar, so you can tell which version of this page is actually being served
 function setInfo() { $('#sheetInfo').textContent = 'Sheet …' + sheetId.slice(-6) + ' · ' + users.length + ' player' + (users.length === 1 ? '' : 's') + ' · loaded ' + lastLoad.at + ' via ' + lastLoad.source + ' · build ' + BUILD; }
 
 // The site's default sheet from config.js (empty if none). Accepts a full link or a bare sheet ID.
@@ -190,9 +190,21 @@ $('#retry').onclick = () => location.replace(location.pathname + '?r=' + Date.no
 // ---------- my lists ----------
 // "My profile" is a collapsible section: closed once a user name and player ID are filled in, so it doesn't take up space.
 // Tapping it opens it again. The summary line shows who you are. Only closes automatically on start and after Load.
+// The servers you entered, shown as one chip each under the box (the box itself is just text)
+function renderServers() {
+  $('#chips-servers').innerHTML = me.servers.length
+    ? '<span class="mute" style="margin-right:4px">Your servers:</span>' + me.servers.map(x => `<span class="chip">${esc(x)}</span>`).join('')
+    : '<span class="mute">No server set yet.</span>';
+}
 function syncProfile(collapse) {
   const set = !!(me.name && me.playerId);
-  $('#profileSum').textContent = set ? [`${me.name} (${me.playerId})`, formatServers(me.servers), 'tap to edit'].filter(Boolean).join(' · ') : '';
+  // collapsed line: who you are, one chip per server, and a hint. (Hidden while the section is open.)
+  $('#profileSum').innerHTML = set
+    ? `${esc(me.name)} (${esc(me.playerId)}) · ` + (me.servers.length
+        ? (me.servers.length > 1 ? 'Servers: ' : 'Server: ') + me.servers.map(x => `<span class="chip">${esc(x)}</span>`).join(' ')
+        : 'no server set') + ' · tap to edit'
+    : '';
+  renderServers();
   if (!set) $('#profile').open = true;
   else if (collapse) $('#profile').open = false;
 }
@@ -272,7 +284,7 @@ function renderLists(skipEl) {
   if (ci !== skipEl) ci.value = listText(mode);
   ci.placeholder = mode === 'forTrade' ? 'e.g. 7, 22x2, 90F (x2 = two copies)' : 'e.g. 3, 12F, 40';
   $('#ceLabel').textContent = LIST_NAME[mode];
-  $('#ceWho').textContent = (me.name && me.playerId) ? `Editing as ${me.name} (${me.playerId})` : 'Enter your user name and player ID on the My Lists tab to load and save.';
+  $('#ceWho').textContent = (me.name && me.playerId) ? `Editing as ${me.name} (${me.playerId})` + (me.servers.length ? ` · ${formatServers(me.servers)}` : '') : 'Enter your user name and player ID on the My Lists tab to load and save.';
   $('#err-cards').textContent = errFor(mode);
 }
 
@@ -292,7 +304,7 @@ $('#in-cards').onblur = () => { bad[mode] = []; renderLists(); };
 $('#servers').oninput = () => {
   me.servers = parseServers($('#servers').value); dirty = true;
   store.set('cs_servers', formatServers(me.servers));
-  syncProfile(false); updateSaveState(); renderMatches();
+  syncProfile(false); renderLists(); updateSaveState(); renderMatches();
 };
 $('#servers').onblur = () => { $('#servers').value = formatServers(me.servers); };
 ['uname', 'pid'].forEach(id => $('#' + id).oninput = () => {
@@ -447,11 +459,16 @@ function serverTag(p) {
 }
 // Explains the server filter: how many players are left out, or a tip when no server is set yet
 function serverNote(hidden) {
-  if (!me.servers.length) return '<p class="mute">Tip: add your Discord server(s) on the My Lists tab to only see players who trade on the same server.</p>';
   return hidden ? `<p class="mute">${hidden} other player${hidden === 1 ? ' is' : 's are'} hidden because they haven't listed a server you're on.</p>` : '';
 }
+// Top of the Matches tab: which servers the list is limited to (or a tip to set one)
+function serverLine() {
+  return me.servers.length
+    ? `<p class="mute svline">Showing players on your server${me.servers.length > 1 ? 's' : ''}: ${me.servers.map(x => `<span class="chip">${esc(x)}</span>`).join(' ')} <span>(change them on My Lists)</span></p>`
+    : '<p class="mute svline">You haven\'t set a server, so everyone is shown. Add your Discord server(s) on the My Lists tab to only see players on the same server.</p>';
+}
 function renderMatches() {
-  $('#matches').innerHTML = '<h2 class="mh2">Cards you\'re looking for</h2>' + getSection()
+  $('#matches').innerHTML = serverLine() + '<h2 class="mh2">Cards you\'re looking for</h2>' + getSection()
     + '<h2 class="mh2">Who wants your spare cards</h2>' + wantedSection();
 }
 
