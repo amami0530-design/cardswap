@@ -142,7 +142,7 @@ function showConnect(err, prefill) {
   if (prefill && !locked) $('#sheetUrl').value = prefill;
 }
 
-const BUILD = '2026-12-02f';   // shown in the top bar, so you can tell which version of this page is actually being served
+const BUILD = '2026-12-02g';   // shown in the top bar, so you can tell which version of this page is actually being served
 function setInfo() { $('#sheetInfo').textContent = 'Sheet …' + sheetId.slice(-6) + ' · ' + users.length + ' player' + (users.length === 1 ? '' : 's') + ' · loaded ' + lastLoad.at + ' via ' + lastLoad.source + ' · build ' + BUILD; }
 
 // The site's default sheet from config.js (empty if none). Accepts a full link or a bare sheet ID.
@@ -197,10 +197,12 @@ function renderServers() {
     : '<span class="mute">No server set yet.</span>';
 }
 // "Failed to fetch" only means the browser got no usable answer from the save script. Say what that usually means.
+// "https://script.google.com/macros/s/AKfycb…xyz/exec" -> the start and end only, enough to compare with the Settings tab
+const shortLink = u => { u = String(u || '(none)'); return u.length > 70 ? u.slice(0, 48) + '…' + u.slice(-14) : u; };
 function netError(e) {
   const m = String((e && e.message) || e);
   if (e && (e.name === 'TypeError' || /failed to fetch|networkerror|load failed/i.test(m))) {
-    return 'could not reach the save script. This usually means the script link stored in the sheet is out of date, or the script is not shared with "Anyone". The sheet admin should redeploy it (see the README), then press Reload.';
+    return 'could not reach the save script. This usually means the script link stored in the sheet is out of date, or the script is not shared with "Anyone". The sheet admin should redeploy it (see the README), then press Reload. Link used: ' + shortLink(scriptUrl) + '.';
   }
   return m;
 }
