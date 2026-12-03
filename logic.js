@@ -97,7 +97,15 @@
       L.username = 0; L.puid = 1; L.server = hdr >= 3 ? 2 : -1; L.first = hdr;
       return L;
     }
-    L.first = Math.max(L.username, L.puid, L.server) + 1;
+    // card 1 = the first row below USERNAME / PUID labelled "1"; a different-looking header row above it is the server row
+    const headEnd = Math.max(L.username, L.puid);
+    let first = -1;
+    for (let i = headEnd + 1; i < Math.min(12, rows.length); i++) {
+      if (String((rows[i] && rows[i][0]) ?? '').trim() === '1') { first = i; break; }
+    }
+    if (first < 0) { L.first = Math.max(L.username, L.puid, L.server) + 1; return L; }
+    L.first = first;
+    if (L.server < 0) for (let r = 0; r < first; r++) if (r !== L.username && r !== L.puid) { L.server = r; break; }
     return L;
   }
 

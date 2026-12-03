@@ -37,7 +37,7 @@ const cardOf = c => cards[num(c) - 1];
 const isGold = c => { const k = cardOf(c); return !!k && k.rarity === 'gold'; };
 const label = c => '#' + num(c) + (isFoil(c) ? ' foil' : '');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const toast = t => { const m = $('#msg'); m.textContent = t; m.style.display = 'block'; setTimeout(() => m.style.display = 'none', 2600); };
+const toast = t => { const m = $('#msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => m.style.display = 'none', Math.max(2600, t.length * 70)); };
 const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
 
 // Cookie (with a localStorage backup for browsers or file:// pages that block cookies)
@@ -142,7 +142,7 @@ function showConnect(err, prefill) {
   if (prefill && !locked) $('#sheetUrl').value = prefill;
 }
 
-const BUILD = '2026-12-02d';   // shown in the top bar, so you can tell which version of this page is actually being served
+const BUILD = '2026-12-02f';   // shown in the top bar, so you can tell which version of this page is actually being served
 function setInfo() { $('#sheetInfo').textContent = 'Sheet …' + sheetId.slice(-6) + ' · ' + users.length + ' player' + (users.length === 1 ? '' : 's') + ' · loaded ' + lastLoad.at + ' via ' + lastLoad.source + ' · build ' + BUILD; }
 
 // The site's default sheet from config.js (empty if none). Accepts a full link or a bare sheet ID.
@@ -196,6 +196,62 @@ function renderServers() {
     ? '<span class="mute" style="margin-right:4px">Your servers:</span>' + me.servers.map(x => `<span class="chip">${esc(x)}</span>`).join('')
     : '<span class="mute">No server set yet.</span>';
 }
+// "Failed to fetch" only means the browser got no usable answer from the save script. Say what that usually means.
+function netError(e) {
+  const m = String((e && e.message) || e);
+  if (e && (e.name === 'TypeError' || /failed to fetch|networkerror|load failed/i.test(m))) {
+    return 'could not reach the save script. This usually means the script link stored in the sheet is out of date, or the script is not shared with "Anyone". The sheet admin should redeploy it (see the README), then press Reload.';
+  }
+  return m;
+}
+
+// ----- the profile button -----
+// One button, three jobs, depending on whether this player is already in the sheet:
+//   not in the sheet yet        -> "Set up my profile"  (first time: creates the column with name, ID, servers)
+//   in the sheet, same servers  -> "Load my lists"      (refresh lists from the sheet)
+//   in the sheet, servers changed -> "Update profile"   (saves the new servers; saved lists stay as they are)
+const sameServers = (a, b) => { const x = new Set(a), y = new Set(b); return x.size === y.size && [...x].every(v => y.has(v)); };
+function profileState() {
+  if (!me.name || !me.playerId) return {mode: 'incomplete'};
+  const u = users.find(x => x.playerId && same(x.playerId, me.playerId) && same(x.username, me.name));
+  if (!u) return {mode: 'setup'};
+  return {mode: sameServers(me.servers, u.servers || []) ? 'load' : 'update', u};
+}
+function renderProfileButton() {
+  const st = profileState();
+  const label = {incomplete: 'Load my lists', setup: 'Set up my profile', load: 'Load my lists', update: 'Update profile'}[st.mode];
+  const help = {
+    incomplete: 'Enter your user name, player ID and Discord server(s). The first time you use this site, this sets up your profile.',
+    setup: 'First time here? Your profile is not in the sheet yet. Fill in your user name, player ID and Discord server(s) (separate several with commas), then press Set up my profile. After that, add your cards below and press Save to sheet.',
+    load: 'Your profile is in the sheet. Press Load my lists to refresh your lists. If you change your servers, this button turns into Update profile. You only see players who share a server with you.',
+    update: 'You changed your servers. Press Update profile to save them. Your saved card lists stay as they are.'
+  }[st.mode];
+  const b = $('#loadMe'); if (b.textContent !== label) b.textContent = label;
+  $('#profileHelp').textContent = help;
+}
+// Set up my profile / Update profile: writes the name, ID and servers to the sheet.
+// Update keeps the lists exactly as saved in the sheet (unsaved list edits are not pushed); a first-time setup saves the lists too.
+async function saveProfile(st) {
+  if (!scriptUrl) return toast('This sheet has no save script yet. The sheet owner needs to open the Apps Script web app URL once.');
+  if (!me.name || !/^[A-Za-z0-9_-]{1,30}$/.test(me.playerId)) return toast('Enter a user name and a player ID (letters, numbers, - or _)');
+  const first = st.mode === 'setup';
+  const body = first
+    ? {forTrade: listText('forTrade'), lookingFor: me.lookingFor.join(',')}
+    : {forTrade: formatList(sortCodes(st.u.forTrade), st.u.qty), lookingFor: st.u.lookingFor.join(',')};
+  const btn = $('#loadMe'); btn.disabled = true;
+  try {
+    const r = await (await fetch(scriptUrl, {method: 'POST', headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({playerId: me.playerId, username: me.name, servers: formatServers(me.servers), ...body, website: $('#website').value})})).json();
+    if (!r.ok) throw new Error(r.error || 'Could not save the profile');
+    store.set('cs_name', me.name); store.set('cs_pid', me.playerId); store.set('cs_servers', formatServers(me.servers));
+    if (first) dirty = false;                       // the lists were saved along with the profile
+    toast(first ? 'Profile created' : 'Profile updated');
+    await loadSheet(sheetId); banner(); setInfo(); renderFilters(); render(); renderMatches();
+    syncProfile(true); updateSaveState();
+  } catch (e) { toast('Failed: ' + netError(e)); }
+  btn.disabled = false; renderProfileButton();
+}
+
 function syncProfile(collapse) {
   const set = !!(me.name && me.playerId);
   // collapsed line: who you are, one chip per server, and a hint. (Hidden while the section is open.)
@@ -204,7 +260,7 @@ function syncProfile(collapse) {
         ? (me.servers.length > 1 ? 'Servers: ' : 'Server: ') + me.servers.map(x => `<span class="chip">${esc(x)}</span>`).join(' ')
         : 'no server set') + ' · tap to edit'
     : '';
-  renderServers();
+  renderServers(); renderProfileButton();
   if (!set) $('#profile').open = true;
   else if (collapse) $('#profile').open = false;
 }
@@ -231,7 +287,7 @@ function findMe(quiet) {
     who.className = 'mute';
     if (byPid) who.textContent = `This player ID is saved under the name "${byPid.username}". Enter that exact name to load it.`;
     else if (byName.some(x => !x.playerId)) who.textContent = `Found a column named "${name}" but its PUID cell reads as empty. In the sheet, format row 2 as Plain text and retype the PUID.`;
-    else who.textContent = 'No column in the sheet matches this user name and player ID yet. Fill in the boxes below and press Save to create it.';
+    else who.textContent = 'This user name and player ID are not in the sheet yet. Press Set up my profile to create your profile.';
   }
   renderLists(); render(); renderMatches(); updateSaveState();
 }
@@ -245,8 +301,8 @@ async function loadMine() {
   $('#loadMe').disabled = false;
   findMe(false);
 }
-$('#loadMe').onclick = loadMine;
-['uname', 'pid', 'servers'].forEach(id => $('#' + id).onkeydown = e => { if (e.key === 'Enter') loadMine(); });
+$('#loadMe').onclick = () => { const st = profileState(); if (st.mode === 'setup' || st.mode === 'update') saveProfile(st); else loadMine(); };
+['uname', 'pid', 'servers'].forEach(id => $('#' + id).onkeydown = e => { if (e.key === 'Enter') $('#loadMe').click(); });
 
 // when the Cards or Matches tab opens, make sure this player's saved lists are already preselected
 function autoLoad() {
@@ -302,7 +358,7 @@ LISTS.forEach(k => {
 $('#in-cards').oninput = () => typed(mode, $('#in-cards'));
 $('#in-cards').onblur = () => { bad[mode] = []; renderLists(); };
 $('#servers').oninput = () => {
-  me.servers = parseServers($('#servers').value); dirty = true;
+  me.servers = parseServers($('#servers').value);   // the profile button (Set up / Update profile) saves this
   store.set('cs_servers', formatServers(me.servers));
   syncProfile(false); renderLists(); updateSaveState(); renderMatches();
 };
@@ -326,6 +382,7 @@ function updateSaveState() {
   const info = p.length ? p[0] : (dirty ? 'Unsaved changes' : '');
   ['save', 'save2'].forEach(id => $('#' + id).disabled = p.length > 0);
   $('#saveInfo').textContent = info; $('#saveInfo2').textContent = info;
+  renderProfileButton();
 }
 
 async function doSave() {
@@ -338,7 +395,7 @@ async function doSave() {
     store.set('cs_name', me.name); store.set('cs_pid', me.playerId);
     dirty = false; toast('Saved to the sheet');
     await loadSheet(sheetId); renderMatches(); banner(); setInfo(); renderFilters(); render();
-  } catch (e) { toast('Save failed: ' + e.message); }
+  } catch (e) { toast('Save failed: ' + netError(e)); }
   updateSaveState();
 }
 $('#save').onclick = doSave;
@@ -550,7 +607,7 @@ async function completeTrade(code, u, give, btn) {
     toast('Trade recorded');
     await loadSheet(sheetId); setInfo(); banner(); renderFilters();
     findMe(true);                       // reload my lists from the sheet; this also redraws Matches and the Cards grid
-  } catch (err) { toast('Failed: ' + err.message); renderMatches(); }
+  } catch (err) { toast('Failed: ' + netError(err)); renderMatches(); }
 }
 
 // ---------- tabs ----------
