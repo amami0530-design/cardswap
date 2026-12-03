@@ -83,6 +83,16 @@
         <span class="mute" id="saveInfo"></span>
       </div>
       <p class="mute">Type card numbers separated by commas. Add F for foil (12F). A list like [3, 12F, 40] works too. You can also tap cards on the Cards tab.</p>
+
+      <div class="box" id="exportBox">
+        <h3>Share your trades</h3>
+        <p class="mute">Copies your lists as a short message you can paste anywhere, like a Discord channel or a chat. The preview below updates as you edit your lists above, so what you see is what gets copied. <b>LF</b> = looking for, <b>FT</b> = for trade, and <b>x2</b> means two copies.</p>
+        <pre id="tradeText" class="tradetext" aria-label="Trade message preview"></pre>
+        <div class="row">
+          <button class="btn primary" id="copyTrade">Export trade info to clipboard</button>
+          <span class="mute" id="copyInfo"></span>
+        </div>
+      </div>
     </section>
 
     <!-- CARDS TAB -->
