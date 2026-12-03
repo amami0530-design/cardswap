@@ -94,3 +94,4 @@ details.box[open]>summary #profileSum{display:none}
 .svline{margin:4px 0 0}
 .svline .chip{display:inline-block;margin:0 2px;background:var(--panel);border:1px solid var(--line)}
 details.box>summary #profileSum .chip{display:inline-block;margin:0 1px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font-weight:600}
+.tradetext{margin:8px 0;padding:10px 12px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);user-select:all}

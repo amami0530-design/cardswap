@@ -142,7 +142,7 @@ function showConnect(err, prefill) {
   if (prefill && !locked) $('#sheetUrl').value = prefill;
 }
 
-const BUILD = '2026-12-02g';   // shown in the top bar, so you can tell which version of this page is actually being served
+const BUILD = '2026-12-02h';   // shown in the top bar, so you can tell which version of this page is actually being served
 function setInfo() { $('#sheetInfo').textContent = 'Sheet …' + sheetId.slice(-6) + ' · ' + users.length + ' player' + (users.length === 1 ? '' : 's') + ' · loaded ' + lastLoad.at + ' via ' + lastLoad.source + ' · build ' + BUILD; }
 
 // The site's default sheet from config.js (empty if none). Accepts a full link or a bare sheet ID.
@@ -344,7 +344,31 @@ function renderLists(skipEl) {
   $('#ceLabel').textContent = LIST_NAME[mode];
   $('#ceWho').textContent = (me.name && me.playerId) ? `Editing as ${me.name} (${me.playerId})` + (me.servers.length ? ` · ${formatServers(me.servers)}` : '') : 'Enter your user name and player ID on the My Lists tab to load and save.';
   $('#err-cards').textContent = errFor(mode);
+  renderExport();
 }
+
+// ----- Share your trades: the lists as a message to paste elsewhere -----
+//   LF: <cards you're looking for> //
+//   FT: <cards you can trade>        (7x2 = two copies)
+function tradeText() {
+  return `LF: ${me.lookingFor.length ? me.lookingFor.join(', ') : 'none'} //\nFT: ${me.forTrade.length ? listText('forTrade') : 'none'}`;
+}
+function renderExport() { $('#tradeText').textContent = tradeText(); }
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* not available (older or in-app browsers): use the fallback below */ }
+  const t = document.createElement('textarea');
+  t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(t); return ok;
+}
+$('#copyTrade').onclick = async () => {
+  const ok = await copyText(tradeText());
+  $('#copyInfo').textContent = ok ? 'Copied! Paste it anywhere.' : 'Could not copy automatically. Select the text above and copy it.';
+  if (ok) toast('Trade info copied');
+  clearTimeout(copyTimer); copyTimer = setTimeout(() => $('#copyInfo').textContent = '', 4000);
+};
+let copyTimer;
 
 function typed(k, inp) {
   const p = parseList(inp.value);
